@@ -262,6 +262,7 @@ export function createStates(game) {
                 // After the ghosts, so a pellet that reaches a ghost this
                 // sub-step is tested against where the ghost actually ended up.
                 if (game.pellet) game.pellet.update(subStep);
+                if (game.energizer.showingPoints) return;
             }
 
             for (const actor of game.actors) actor.frames++;

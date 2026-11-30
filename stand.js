@@ -47,9 +47,6 @@
         } catch (err) {
             /* older browsers */
         }
-        if (window.SeclusaGameTheme && typeof window.SeclusaGameTheme.apply === "function") {
-            window.SeclusaGameTheme.apply();
-        }
     }
 
     function el(tag, className, text) {

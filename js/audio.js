@@ -116,11 +116,6 @@ export class GameAudio {
         return this.clips[name];
     }
 
-    /** True once the clips exist — everything below is a no-op until they do. */
-    get ready() {
-        return Object.keys(this.clips).length > 0;
-    }
-
     /** The clip for an eaten ghost: stop everything else first, as the board did. */
     eatenGhost() {
         this.silence(true);

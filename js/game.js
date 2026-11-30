@@ -27,8 +27,6 @@ import { Renderer } from "./renderer.js";
 import { createStates } from "./states.js";
 
 const KEY = {
-    ENTER: 13,
-    ESC: 27,
     SPACE: 32,
     END: 35,
     LEFT: 37,

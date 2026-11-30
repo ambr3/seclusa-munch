@@ -8,7 +8,7 @@
  * character-typed lines to add.
  */
 
-import { TILE, MID_TILE, COLS, ROWS } from "./config.js";
+import { TILE, COLS, ROWS } from "./config.js";
 import { UP, DOWN, LEFT, RIGHT, vectorOf, rotateLeft, rotateRight } from "./direction.js";
 
 const FLOOR_CHARS = " .o";
@@ -344,10 +344,6 @@ export class Maze {
         if (this.def.constrainTurns) this.def.constrainTurns(tile, open, dirEnum);
     }
 
-    /** The pixel at the centre of a tile. */
-    centerOf(x, y) {
-        return { x: x * TILE + MID_TILE.x, y: y * TILE + MID_TILE.y };
-    }
 }
 
 export { UP, DOWN, LEFT, RIGHT };

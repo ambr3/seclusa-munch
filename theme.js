@@ -114,12 +114,6 @@
         }, IDLE_DELAY);
     };
 
-    var sleep = function () {
-        var element = shell();
-        if (element) element.classList.add("is-idle");
-        window.clearTimeout(idleTimer);
-    };
-
     /*
      * No dialog system here any more.
      *

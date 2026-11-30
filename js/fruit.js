@@ -98,7 +98,11 @@ export class Fruit {
         this.game.audio.eatenFruit();
 
         clearTimeout(this.soundsTimer);
-        this.soundsTimer = setTimeout(() => this.game.ghosts[0].playSounds(), 500);
+        this.soundsTimer = setTimeout(() => {
+            const game = this.game;
+            if (game.paused || game.fade || game.stateName() !== "play") return;
+            game.ghosts[0].playSounds();
+        }, 500);
 
         this.framesLeft = 0;
         this.scoreFramesLeft = FRUIT_POINTS_SECONDS * 60;

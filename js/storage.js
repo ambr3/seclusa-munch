@@ -29,11 +29,17 @@ export class Scores {
 
     load() {
         let raw = null;
+        let migrated = false;
         try {
             raw = localStorage.getItem(KEY);
-            for (const key of LEGACY_KEYS) {
-                if (raw) break;
-                raw = localStorage.getItem(key);
+            if (!raw) {
+                for (const key of LEGACY_KEYS) {
+                    raw = localStorage.getItem(key);
+                    if (raw) {
+                        migrated = true;
+                        break;
+                    }
+                }
             }
         } catch (err) {
             return 0;
@@ -65,6 +71,13 @@ export class Scores {
             const score = Number(value);
             if (!Number.isSafeInteger(score) || score <= best) continue;
             best = score;
+        }
+        if (migrated && best > 0) {
+            try {
+                localStorage.setItem(KEY, String(best));
+            } catch (err) {
+                /* the folded record stays in memory for this session */
+            }
         }
         return best;
     }
